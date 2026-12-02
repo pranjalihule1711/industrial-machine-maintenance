@@ -1,0 +1,10 @@
+package com.maintenance.serviceimpl;
+import com.maintenance.entity.*; import com.maintenance.enums.*; import com.maintenance.exception.ResourceNotFoundException; import com.maintenance.repository.*; import com.maintenance.service.FaultLogService; import org.springframework.stereotype.Service; import java.time.LocalDateTime; import java.util.List;
+@Service public class FaultLogServiceImpl implements FaultLogService{
+ private final FaultLogRepository repo; private final MachineRepository machineRepo; private final TechnicianRepository techRepo;
+ public FaultLogServiceImpl(FaultLogRepository r,MachineRepository m,TechnicianRepository t){repo=r;machineRepo=m;techRepo=t;}
+ public FaultLog create(FaultLog x){x.setMachine(machineRepo.findById(x.getMachine().getId()).orElseThrow(()->new ResourceNotFoundException("Machine not found")));if(x.getTechnician()!=null)x.setTechnician(techRepo.findById(x.getTechnician().getId()).orElseThrow(()->new ResourceNotFoundException("Technician not found")));if(x.getReportedAt()==null)x.setReportedAt(LocalDateTime.now());return repo.save(x);}
+ public FaultLog getById(Long id){return repo.findById(id).orElseThrow(()->new ResourceNotFoundException("Fault log not found: "+id));} public List<FaultLog> getAll(){return repo.findAll();} public List<FaultLog> getByMachine(Long id){return repo.findByMachineId(id);} public List<FaultLog> getByStatus(FaultStatus s){return repo.findByStatus(s);} public List<FaultLog> getBySeverity(FaultSeverity s){return repo.findBySeverity(s);}
+ public FaultLog update(Long id,FaultLog x){FaultLog o=getById(id);o.setFaultCode(x.getFaultCode());o.setDescription(x.getDescription());o.setSeverity(x.getSeverity());o.setStatus(x.getStatus());if(x.getTechnician()!=null)o.setTechnician(techRepo.findById(x.getTechnician().getId()).orElseThrow(()->new ResourceNotFoundException("Technician not found")));return repo.save(o);}
+ public FaultLog resolve(Long id){FaultLog o=getById(id);o.setStatus(FaultStatus.RESOLVED);o.setResolvedAt(LocalDateTime.now());return repo.save(o);} public void delete(Long id){repo.delete(getById(id));}
+}

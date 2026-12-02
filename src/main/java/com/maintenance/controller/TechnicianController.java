@@ -1,0 +1,5 @@
+package com.maintenance.controller;
+import com.maintenance.entity.Technician; import com.maintenance.service.TechnicianService; import jakarta.validation.Valid; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api/technicians")
+public class TechnicianController{private final TechnicianService s;public TechnicianController(TechnicianService s){this.s=s;}
+@GetMapping public List<Technician> all(){return s.getAll();}@GetMapping("/available") public List<Technician> available(){return s.getAvailable();}@GetMapping("/{id}") public Technician one(@PathVariable Long id){return s.getById(id);}@PostMapping @ResponseStatus(HttpStatus.CREATED) public Technician create(@Valid @RequestBody Technician x){return s.create(x);}@PutMapping("/{id}") public Technician update(@PathVariable Long id,@Valid @RequestBody Technician x){return s.update(id,x);}@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){s.delete(id);}}

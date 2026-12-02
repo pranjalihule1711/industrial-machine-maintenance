@@ -1,0 +1,9 @@
+package com.maintenance.serviceimpl;
+import com.maintenance.entity.*; import com.maintenance.enums.MaintenanceType; import com.maintenance.exception.ResourceNotFoundException; import com.maintenance.repository.*; import com.maintenance.service.MaintenanceRecordService; import org.springframework.stereotype.Service; import java.util.List;
+@Service public class MaintenanceRecordServiceImpl implements MaintenanceRecordService{
+ private final MaintenanceRecordRepository repo; private final MachineRepository machines; private final TechnicianRepository techs;
+ public MaintenanceRecordServiceImpl(MaintenanceRecordRepository r,MachineRepository m,TechnicianRepository t){repo=r;machines=m;techs=t;}
+ public MaintenanceRecord create(MaintenanceRecord x){x.setMachine(machines.findById(x.getMachine().getId()).orElseThrow(()->new ResourceNotFoundException("Machine not found")));x.setTechnician(techs.findById(x.getTechnician().getId()).orElseThrow(()->new ResourceNotFoundException("Technician not found")));return repo.save(x);}
+ public MaintenanceRecord getById(Long id){return repo.findById(id).orElseThrow(()->new ResourceNotFoundException("Maintenance record not found: "+id));} public List<MaintenanceRecord> getAll(){return repo.findAll();} public List<MaintenanceRecord> getByMachine(Long id){return repo.findByMachineId(id);} public List<MaintenanceRecord> getByTechnician(Long id){return repo.findByTechnicianId(id);} public List<MaintenanceRecord> getByType(MaintenanceType t){return repo.findByMaintenanceType(t);}
+ public MaintenanceRecord update(Long id,MaintenanceRecord x){MaintenanceRecord o=getById(id);o.setMaintenanceDate(x.getMaintenanceDate());o.setMaintenanceType(x.getMaintenanceType());o.setDescription(x.getDescription());o.setCost(x.getCost());o.setDowntimeHours(x.getDowntimeHours());o.setRemarks(x.getRemarks());return repo.save(o);} public void delete(Long id){repo.delete(getById(id));}
+}

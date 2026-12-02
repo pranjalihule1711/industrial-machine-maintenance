@@ -1,0 +1,2 @@
+package com.maintenance.service; import com.maintenance.entity.MaintenanceRecord; import com.maintenance.enums.MaintenanceType; import java.util.List;
+public interface MaintenanceRecordService extends CrudService<MaintenanceRecord>{ List<MaintenanceRecord> getByMachine(Long machineId); List<MaintenanceRecord> getByTechnician(Long technicianId); List<MaintenanceRecord> getByType(MaintenanceType type); }

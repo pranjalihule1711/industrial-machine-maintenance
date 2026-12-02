@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Machine Maintenance</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">⚙</span> MaintainPro</div>
+    <nav id="nav">
+      <a href="#/dashboard"           data-page="dashboard">📊 Dashboard</a>
+      <a href="#/machines"            data-page="machines">🏭 Machines</a>
+      <a href="#/machine-types"       data-page="machine-types">🗂 Machine Types</a>
+      <a href="#/technicians"         data-page="technicians">👷 Technicians</a>
+      <a href="#/fault-logs"          data-page="fault-logs">⚠️ Fault Logs</a>
+      <a href="#/maintenance-records" data-page="maintenance-records">🛠 Maintenance</a>
+    </nav>
+    <a class="swagger-link" href="/swagger-ui.html" target="_blank" rel="noopener">API docs (Swagger) ↗</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div id="page-actions"></div>
+    </header>
+    <section id="content"></section>
+  </main>
+
+  <!-- one reusable popup used for forms and confirmations -->
+  <dialog id="modal"></dialog>
+  <!-- toast notifications appear here -->
+  <div id="toast"></div>
+
+  <!-- order matters: each file uses the ones above it -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/crud.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/machineTypes.js"></script>
+  <script src="js/machines.js"></script>
+  <script src="js/technicians.js"></script>
+  <script src="js/faultLogs.js"></script>
+  <script src="js/maintenance.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
