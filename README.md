@@ -1,124 +1,133 @@
-# Industrial Machine Maintenance Management System
+# Industrial Machine Maintenance Management System (IMMS)
 
-A Spring Boot REST API project for managing industrial machines, machine types, technicians, machine faults and maintenance history.
+A full-stack web application to manage industrial machines, technicians, fault logs and maintenance records in one system. The backend is built with Java and Spring Boot, and the frontend with Angular.
 
-## 5 Core Entities
+## Features
+- Manage machines (add, view, update, delete)
+- Manage technicians
+- Log machine faults and track their status
+- Maintain maintenance records for each machine
+- Request validation with clear error responses
+- Interactive API documentation with Swagger UI
 
-1. MachineType - category/type of machine.
-2. Machine - industrial asset and its operating status.
-3. Technician - maintenance employee and availability.
-4. FaultLog - faults reported against a machine.
-5. MaintenanceRecord - completed maintenance history with cost and downtime.
+## Tech Stack
+| Layer | Technologies |
+|-------|--------------|
+| Backend | Java, Spring Boot, Spring Data JPA, Hibernate, Bean Validation |
+| Database | PostgreSQL |
+| Frontend | Angular, HTML, CSS, TypeScript |
+| API Testing | Postman, Swagger UI |
+| Tools | Git, GitHub, IntelliJ IDEA |
 
-## Relationship
+## Architecture
 
-MachineType 1 ---- N Machine
-Machine 1 ---- N FaultLog
-Machine 1 ---- N MaintenanceRecord
-Technician 1 ---- N FaultLog
-Technician 1 ---- N MaintenanceRecord
+```mermaid
+flowchart LR
+    A[Angular Frontend] -->|HTTP / JSON| B[Controller]
+    B --> C[Service]
+    C --> D[Service Implementation]
+    D --> E[Repository<br/>Spring Data JPA]
+    E --> F[(PostgreSQL)]
+```
 
-## Technologies
+The backend follows a layered architecture:
+- **Controller**: handles HTTP requests and responses
+- **Service / ServiceImpl**: business logic
+- **Repository**: database access using Spring Data JPA and Hibernate
 
-Java 21, Spring Boot 3.5.6, Spring Web, Spring Data JPA, PostgreSQL, Bean Validation, OpenAPI/Swagger, Maven.
+## Screenshots
+> Add your screenshots to a `screenshots/` folder and update the file names below.
 
-## Database
+| Dashboard | Machine List |
+|-----------|--------------|
+| ![Dashboard](screenshots/dashboard.png) | ![Machines](screenshots/machines.png) |
 
-Create PostgreSQL database:
+| Fault Logs | Swagger UI |
+|------------|------------|
+| ![Fault Logs](screenshots/fault-logs.png) | ![Swagger](screenshots/swagger.png) |
 
-CREATE DATABASE industrial_maintenance;
+## Installation
 
-Then update username/password in application.properties.
+### Prerequisites
+- JDK 17 (or the version used in your `pom.xml`)
+- Maven
+- PostgreSQL
+- Node.js and Angular CLI
 
-## Run
+### 1. Clone the repository
+```bash
+git clone https://github.com/pranjalihule1711/industrial-machine-maintenance.git
+cd industrial-machine-maintenance
+```
 
-mvn clean spring-boot:run
+### 2. Set up the database
+Create a PostgreSQL database:
+```sql
+CREATE DATABASE imms_db;
+```
 
-Swagger: http://localhost:8080/swagger-ui.html
+### 3. Configure the backend
+Edit `src/main/resources/application.properties`:
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/imms_db
+spring.datasource.username=YOUR_USERNAME
+spring.datasource.password=YOUR_PASSWORD
+spring.jpa.hibernate.ddl-auto=update
+```
 
-## Main APIs
+### 4. Run the backend
+```bash
+mvn spring-boot:run
+```
+Backend runs at `http://localhost:8080`
 
-Machine Types: /api/machine-types
-Machines: /api/machines
-Technicians: /api/technicians
-Fault Logs: /api/fault-logs
-Maintenance Records: /api/maintenance-records
+### 5. Run the frontend
+```bash
+cd frontend      # use your Angular folder name
+npm install
+ng serve
+```
+Frontend runs at `http://localhost:4200`
 
-## Example Machine POST
+## API Documentation
+Swagger UI: `http://localhost:8080/swagger-ui/index.html`
 
-POST /api/machines
-Content-Type: application/json
+## API Endpoints
+> Replace these with the exact paths from your controllers.
 
-{
-  "machineCode": "CNC-001",
-  "name": "CNC Lathe",
-  "manufacturer": "Siemens",
-  "model": "SL-500",
-  "location": "Plant A",
-  "operatingHours": 1250.5,
-  "status": "RUNNING",
-  "criticality": "HIGH",
-  "machineType": { "id": 1 }
-}
+### Machines
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/machines` | Get all machines |
+| GET | `/api/machines/{id}` | Get machine by ID |
+| POST | `/api/machines` | Add a new machine |
+| PUT | `/api/machines/{id}` | Update a machine |
+| DELETE | `/api/machines/{id}` | Delete a machine |
 
-## Example Fault POST
+### Technicians
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/technicians` | Get all technicians |
+| POST | `/api/technicians` | Add a technician |
+| PUT | `/api/technicians/{id}` | Update a technician |
+| DELETE | `/api/technicians/{id}` | Delete a technician |
 
-POST /api/fault-logs
+### Fault Logs
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/fault-logs` | Get all fault logs |
+| POST | `/api/fault-logs` | Log a new fault |
+| PUT | `/api/fault-logs/{id}` | Update a fault log |
+| DELETE | `/api/fault-logs/{id}` | Delete a fault log |
 
-{
-  "faultCode": "F-1001",
-  "description": "Abnormal spindle vibration",
-  "severity": "HIGH",
-  "status": "OPEN",
-  "machine": { "id": 1 },
-  "technician": { "id": 1 }
-}
+### Maintenance Records
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/maintenance` | Get all maintenance records |
+| POST | `/api/maintenance` | Add a maintenance record |
+| PUT | `/api/maintenance/{id}` | Update a record |
+| DELETE | `/api/maintenance/{id}` | Delete a record |
 
-## Example Maintenance Record POST
-
-POST /api/maintenance-records
-
-{
-  "maintenanceDate": "2026-10-05",
-  "maintenanceType": "PREVENTIVE",
-  "description": "Lubrication and bearing inspection",
-  "cost": 4500,
-  "downtimeHours": 3.5,
-  "remarks": "Machine returned to production",
-  "machine": { "id": 1 },
-  "technician": { "id": 1 }
-}
-
-## Extra skills to learn
-
-- REST API design and HTTP status codes
-- Spring Boot dependency injection and layered architecture
-- JPA relationships: @ManyToOne, @OneToMany
-- JPQL/derived queries and pagination
-- DTOs and MapStruct/ModelMapper
-- Bean Validation
-- Global exception handling
-- Swagger/OpenAPI and Postman
-- PostgreSQL joins, indexes and transactions
-- Spring Security + JWT
-- Unit testing with JUnit and Mockito
-- Git/GitHub
-- Docker and Docker Compose
-- Basic scheduling with @Scheduled
-- Logging with SLF4J
-- Basic React frontend integration
-
-## Frontend (HTML / CSS / JavaScript)
-
-Served by Spring Boot from `src/main/resources/static` - no extra server or CORS setup.
-Run the app, then open http://localhost:8080/
-
-static/
-  index.html          layout + script tags
-  css/style.css       all styling
-  js/api.js           fetch wrapper (all HTTP calls)
-  js/ui.js            formatting, badges, toast, modal, form builder
-  js/crud.js          generic table + add/edit/delete page
-  js/dashboard.js     dashboard page
-  js/machineTypes.js, machines.js, technicians.js, faultLogs.js, maintenance.js   one config per entity
-  js/app.js           hash router (#/machines ...)
+## Author
+**Pranjali Hule**
+[LinkedIn](https://www.linkedin.com/in/pranjali-hule-a10660248) | [GitHub](https://github.com/pranjalihule1711)
