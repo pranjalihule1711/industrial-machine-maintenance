@@ -35,16 +35,6 @@ The backend follows a layered architecture:
 - **Service / ServiceImpl**: business logic
 - **Repository**: database access using Spring Data JPA and Hibernate
 
-## Screenshots
-> Add your screenshots to a `screenshots/` folder and update the file names below.
-
-| Dashboard | Machine List |
-|-----------|--------------|
-| ![Dashboard](screenshots/dashboard.png) | ![Machines](screenshots/machines.png) |
-
-| Fault Logs | Swagger UI |
-|------------|------------|
-| ![Fault Logs](screenshots/fault-logs.png) | ![Swagger](screenshots/swagger.png) |
 
 ## Installation
 
